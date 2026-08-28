@@ -1,193 +1,215 @@
-# Next.js + Sanity Kurumsal Site Boilerplate
+<div align="right">
+  <img src="https://img.shields.io/badge/English_EN-2563EB?style=for-the-badge" alt="English" />
+  <a href="./README.tr.md">
+    <img src="https://img.shields.io/badge/Türkçe_TR-374151?style=for-the-badge" alt="Türkçe" />
+  </a>
+</div>
 
-Modern ajanslar için hazır, production-grade Next.js 15 + Sanity v3 boilerplate.
+# Dervişoğlu Mimarlık — Architectural Platform & Headless CMS
 
-## Tech Stack
+A high-performance, production-grade enterprise web application and headless content platform engineered for **Dervişoğlu Mimarlık**, a premier architectural design, urban transformation, and project consultancy practice based in Istanbul.
 
-| Teknoloji | Versiyon | Açıklama |
-|-----------|----------|----------|
-| Next.js | 15+ | App Router, TypeScript |
-| Tailwind CSS | v4 | `@plugin` tabanlı konfigürasyon |
-| shadcn/ui | v4 | `@base-ui/react` tabanlı |
-| Sanity | v3 | Headless CMS |
-| Framer Motion | latest | Animasyonlar |
-| react-icons | latest | SVG ikon kütüphanesi |
-| Nodemailer | latest | İletişim formu e-postası |
-| Zod + @t3-oss/env-nextjs | latest | Type-safe env validasyonu |
+Built with **Next.js 16 (App Router)**, **Sanity CMS v3**, **Tailwind CSS v4**, and **TypeScript**, the platform delivers an editorial-grade digital identity, real-time architectural project showcases, an automated preliminary feasibility inquiry system, and instant tag-based Incremental Static Regeneration (ISR).
 
 ---
 
-## Hızlı Başlangıç
+## 🏛️ System Architecture & Tech Stack
 
-```bash
-# 1. Repoyu klonla
-git clone https://github.com/kullanici/proje-adi.git
-cd proje-adi
+The application is architected around a server-first Next.js paradigm, decoupling content editing from client rendering while guaranteeing sub-second page loads and zero layout shifts.
 
-# 2. Bağımlılıkları yükle
-npm install
-
-# 3. .env.local içindeki placeholder değerleri gerçek değerlerle doldur
-# (Aşağıdaki "Zorunlu Kurulum Adımları" bölümüne bak)
-
-# 4. Geliştirme sunucusunu başlat
-npm run dev
-```
-
-Tarayıcıda:
-- Site: `http://localhost:3000`
-- Sanity Studio: `http://localhost:3000/studio`
+| Layer | Technology | Version / Spec | Purpose & Implementation Details |
+| :--- | :--- | :--- | :--- |
+| **Core Framework** | Next.js | `16.1.7` (App Router) | Server Components (RSC), Client Boundary isolation, Streaming SSR |
+| **Runtime & UI** | React | `19.2.3` | Modern concurrency, server-side data streaming, hooks |
+| **Headless CMS** | Sanity CMS | `v3 (v5.16.0)` | Structured content modeling, embedded Studio at `/studio`, localized desk structure |
+| **Type Safety** | TypeScript | `5.x` | Strict type validation across queries, components, and schemas; zero-`any` policy |
+| **Environment Engine**| `@t3-oss/env-nextjs` + Zod | `v0.13.10` / `v4.3.6` | Runtime & build-time environment variable parsing and validation |
+| **Styling & Design** | Tailwind CSS | `v4` | Modern `@theme` CSS token system, typography plugin, atomic design tokens |
+| **Motion & Micro-UX** | Framer Motion | `v12.37.0` | Fluid accordion height animations, modal reveals, layout transitions |
+| **Data Fetching & ISR**| Next.js Cache & `@sanity/webhook`| Tag-based Cache | Tagged GROQ queries, cryptographic HMAC-SHA256 signature verification |
+| **Structured SEO** | Custom Schema Pipeline | Schema.org / JSON-LD | Automated `Organization`, `WebSite`, `Article`, `Service`, `CreativeWork`, `FAQPage` |
+| **Email Pipeline** | Nodemailer | `v8.0.2` | Transactional email delivery, client auto-responder, rate-limited endpoint |
+| **Media Delivery** | Sanity CDN + `<SanityImage>` | Custom Image Loader | Hotspot/crop preservation, LQIP blur placeholders, zero Vercel quota burn |
 
 ---
 
-## Zorunlu Kurulum Adımları
+## 💎 Core Modules & Functional Capabilities
 
-### 1. Sanity Projesi Oluştur
+### 1. Preliminary Feasibility & Lead Acquisition Engine (`QuickQuoteModal`)
+- **Interactive Scope Estimation**: Allows property owners, plot investors, and contractors to submit zoning queries, plot/parcel information, building status (new build, urban transformation, renovation), and approximate land area.
+- **Conversion-Optimized Modal UX**: Accessible modal with background scroll lock, keyboard navigation (`Escape`), and multi-state feedback (idle, loading, success, error).
+- **Automated Dual-Dispatch Notification**: Dispatches an instant formatted architectural inquiry email to the studio team while sending a branded confirmation to the client.
 
-1. [sanity.io/manage](https://sanity.io/manage) adresine git
-2. "New Project" → proje adını gir
-3. Proje ID'yi kopyala → `.env.local` içinde `NEXT_PUBLIC_SANITY_PROJECT_ID` değerini güncelle
+### 2. Architectural Portfolio & Project Showcase (`/projeler`, `/projeler/[slug]`)
+- **Rich Project Metadata**: Displays key architectural parameters including project location, completion year, total construction area ($m^2$), category, and project scope.
+- **Interactive Visual Gallery**: Integrated responsive lightbox module loaded dynamically on user interaction to preserve initial page bundle size.
+- **Related Projects Engine**: Dynamic querying of complementary architectural projects based on category classification.
 
-### 2. Sanity API Token Al
+### 3. Services Hub & Urban Transformation Consulting (`/hizmetler`, `/hizmetler/[slug]`)
+- **Categorized Service Taxonomy**: Architecture design, building licenses and permits, structural engineering coordination, urban renewal consulting, and interior architectural services.
+- **Rich Portable Text Content**: Structured typographic rendering with bespoke callouts, process milestones, and responsive architectural imagery.
 
-1. Sanity Dashboard → proje → **API** sekmesi
-2. **Tokens** → **Add API Token**
-3. İsim: `Read Token`, Yetki: **Editor**
-4. Token'ı kopyala → `.env.local` içinde `SANITY_API_READ_TOKEN` değerini güncelle
+### 4. Transparent 6-Step Architectural Process Flow (`/surec`)
+- **End-to-End Workflow Transparency**: Guides clients through the comprehensive project lifecycle:
+  1. *Discovery & Needs Analysis (Keşif ve İhtiyaç Analizi)*
+  2. *Zoning & Permit Investigation (İmar ve Ruhsat Araştırması)*
+  3. *Concept & Architectural Design (Konsept ve Mimari Tasarım)*
+  4. *Permit & Application Projects (Ruhsat ve Uygulama Projeleri)*
+  5. *Construction & Manufacturing Supervision (Şantiye ve İmalat Takibi)*
+  6. *Delivery & Occupancy Permit (Teslim ve İskan)*
+- **Interactive FAQ Accordion**: Fully accessible accordion built with pure CSS/Framer Motion height animations to ensure $100\%$ DOM indexability for search engine spiders.
 
-### 3. Sanity Webhook Kur (ISR için)
+### 5. Editorial Engine & Insights Hub (`/blog`, `/blog/[slug]`)
+- **Category Filter System**: Client-side category switching synchronized with URL search params (`/blog?category=slug`) without page reloads.
+- **Dynamic Reading Metrics**: Formatted publication dates, category attribution, and automated `Article` structured data injection.
 
-1. Sanity Dashboard → proje → **API** → **Webhooks**
-2. **Add Webhook**:
-   - URL: `https://siteadi.com/api/revalidate`
-   - HTTP Method: `POST`
-   - Trigger on: **Create, Update, Delete**
-   - Drafts ve versions: **Kapalı**
-   - Secret: Sanity Dashboard'daki Secret alanına `.env.local`'daki `SANITY_WEBHOOK_SECRET` değerini girin. (Header olarak değil, direkt dashboard'daki Secret kutusuna)
-3. **Filter** alanına aşağıdaki GROQ filtresini ekleyin:
-
-```groq
-_type in [
-  "siteSettings",
-  "navigation",
-  "homePage",
-  "aboutPage",
-  "contactPage",
-  "blogPage",
-  "servicesPage",
-  "projectsPage",
-  "blogPost",
-  "blogCategory",
-  "service",
-  "project",
-  "faq"
-]
-```
-
-4. **Projection** alanına aşağıdaki payload sözleşmesini ekleyin:
-
-```groq
-{
-  "_id": coalesce(after()._id, before()._id),
-  "_type": coalesce(after()._type, before()._type),
-  "operation": delta::operation(),
-  "slug": after().slug.current,
-  "previousSlug": before().slug.current,
-  "categoryId": after().category._ref,
-  "previousCategoryId": before().category._ref,
-  "slugChanged": select(
-    delta::operation() == "update" => delta::changedAny(slug.current),
-    false
-  ),
-  "noIndexChanged": select(
-    delta::operation() == "update" => delta::changedAny(seo.noIndex),
-    false
-  ),
-  "affectsList": select(
-    delta::operation() != "update" => true,
-    _type == "blogPost" => delta::changedAny((title, slug.current, excerpt, publishedAt, category, mainImage, seo.noIndex)),
-    _type == "service" => delta::changedAny((title, slug.current, mainImage, seo.noIndex)),
-    _type == "project" => delta::changedAny((title, slug.current, mainImage, seo.noIndex)),
-    false
-  )
-}
-```
-
-Bu projection zorunludur. Delete olayında eski slug'ı, slug değişikliğinde hem eski hem yeni slug'ı endpoint'e taşır. Sitemap yalnızca create/delete, slug veya `noIndex` değişikliklerinde invalidate edilir.
-
-5. `.env.local` içinde `SANITY_WEBHOOK_SECRET` değerini güncelleyin. Uygulama `@sanity/webhook` paketi ile imzayı otomatik doğrular.
-
-### 4. Gmail SMTP Kurulumu (İletişim Formu)
-
-1. Google Hesabı → **Güvenlik** → **2 Adımlı Doğrulama** → etkinleştir
-2. **Uygulama Şifreleri** → Uygulama: Mail → Şifreyi kopyala
-3. `.env.local` içinde `SMTP_USER` ve `SMTP_PASS` değerlerini güncelle
+### 6. Zero-Layout-Shift Splash Curtain (`SplashScreen`)
+- **Instant Brand Experience**: Minimalist splash curtain executed via a blocking inline script on `<html data-splash="active">` before DOM parsing.
+- **Session-Aware Re-entry**: Stored in `sessionStorage` to run only once per session and suppressed automatically when reduced-motion preferences or repeat visits are detected.
 
 ---
 
-## Yeni Projede Yapılacaklar Checklist
+## 🔀 Routing & CMS Architecture
 
-- [ ] `package.json` içinde `"name"` alanını güncelle
-- [ ] `.env.local` içindeki tüm `your-*` placeholder değerlerini gerçek değerlerle değiştir
-- [ ] `src/app/layout.tsx` içindeki `"Site Adı"` metnini güncelle
-- [ ] `src/app/globals.css` içindeki `:root` bloğundan marka renklerini güncelle
-- [ ] Sanity Studio'yu aç (`/studio`), **Site Ayarları** (Logo, Favicon) ve **Navigasyon** dokümanlarını doldur
-- [ ] Vercel'e deploy et, tüm `.env.local` env değişkenlerini Vercel paneline ekle
-- [ ] Sanity Dashboard → Webhooks: `https://siteadi.com/api/revalidate` ekle
+```
+Public Traffic              API Endpoints               Headless Studio
+     │                            │                            │
+     ▼                            ▼                            ▼
+src/app/(site)/              src/app/api/               src/app/studio/
+ ├── / (Home)                 ├── /contact (Nodemailer)   └── [[...tool]]
+ ├── /hakkimizda (About)      └── /revalidate (Webhook)        (Sanity Studio v3)
+ ├── /hizmetler (Services)
+ ├── /projeler (Projects)
+ ├── /surec (Process)
+ ├── /blog (Insights)
+ └── /iletisim (Contact)
+```
+
+- **Route Group Segregation**: The `(site)` route group encapsulates public client pages with shared layouts, headers, and footers, isolating them cleanly from the embedded studio route (`/studio/[[...tool]]`).
+- **Desk Structure Singletons**: Global settings (`siteSettings`, `navigation`) and dedicated landing pages (`homePage`, `aboutPage`, `servicesPage`, etc.) are managed as distinct singletons, preventing duplicate page creation.
+- **Collection Documents**: Reusable entities (`project`, `service`, `blogPost`, `blogCategory`, `faq`) utilize automatic slugification with Turkish character normalization.
 
 ---
 
-## Proje Yapısı
+## ⚡ Caching, ISR & Instant Content Revalidation
+
+The platform implements an automated, on-demand revalidation workflow powered by Sanity Webhooks and Next.js Tagged Cache:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Editor as Sanity Studio Editor
+    participant Sanity as Sanity CDN / Webhook
+    participant Route as /api/revalidate
+    participant Cache as Next.js Tagged Cache
+
+    Editor->>Sanity: Publishes / Updates Document
+    Sanity->>Route: POST Webhook Payload with HMAC Signature
+    Route->>Route: Verify Signature (HMAC-SHA256)
+    Route->>Route: Evaluate Changed Fields & Operation
+    Route->>Cache: revalidateTag("project:detail:slug")
+    Route->>Cache: revalidateTag("project:list")
+    Route->>Cache: revalidateTag("sitemap")
+    Cache-->>Route: Invalidation Acknowledged
+    Route-->>Sanity: 200 OK (revalidated: true)
+```
+
+### Granular Tag Invalidation Mapping
+| Document Type | Operation / Trigger | Invalidation Tags Triggered |
+| :--- | :--- | :--- |
+| **`project`** | Update / Create / Delete | `project:detail:[slug]`, `project:list`, `home:featured`, `sitemap` |
+| **`service`** | Update / Create / Delete | `service:detail:[slug]`, `service:list`, `home:featured`, `sitemap` |
+| **`blogPost`** | Update / Create / Delete | `blog:detail:[slug]`, `blog:list`, `blog:related:[categoryId]`, `home:featured`, `sitemap` |
+| **`siteSettings` / `navigation`** | Any Modification | `layout` |
+| **`homePage` / `aboutPage` / `surecPage`** | Any Modification | `home`, `about`, `surec`, `sitemap` |
+
+---
+
+## 🎯 Search Engine Optimization (SEO) & Structured Data
+
+1. **Dynamic Metadata Builder (`buildMetadata`)**:
+   - Generates page-specific titles with fallback hierarchy: `[Page Title] | [Studio Name]` and `[Studio Name] | [Tagline]`.
+   - Automated canonical path calculation with edge-case protection against protocol or trailing slash anomalies.
+   - Dynamic OpenGraph and Twitter card generation with CDN-optimized $1200\times630\text{px}$ aspect ratios.
+2. **Schema.org Structured Data Injection (`JsonLd`)**:
+   - `Organization` & `WebSite`: Injected globally via root layout with address, geo-data, and social profiles.
+   - `Service` & `CreativeWork`: Embedded in service and project detail pages.
+   - `Article`: Embedded in blog posts with author, publisher, and image object specifications.
+   - `BreadcrumbList`: Dynamic path hierarchy injected on all inner routes.
+   - `FAQPage`: Injected with question/answer pairs on process and service views.
+3. **Dynamic Sitemap (`sitemap.ts`) & Robots**:
+   - Automatically gathers all published projects, services, and blog articles while respecting individual `noIndex` settings.
+   - Edge CDN cached for 24 hours (`revalidate = 86400`) and invalidated on inventory shifts.
+
+---
+
+## 🛡️ Security & Engineering Standards
+
+- **Zero-`any` TypeScript Policy**: Strict interface mapping across Sanity GROQ responses, component props, and API handlers.
+- **Type-Safe Environment Variables**: All server and client variables validated at startup via `@t3-oss/env-nextjs` and `zod`.
+- **API Endpoint Defense**:
+  - **In-Memory IP Rate Limiting**: Sliding window rate-limiting ($5\text{ requests} / 10\text{ minutes} / \text{IP}$) on contact and quote forms.
+  - **Honeypot Anti-Spam Trap**: Hidden form fields to intercept automated bot submissions without requiring friction-heavy CAPTCHAs.
+  - **Payload Size Capping & Content-Type Enforcement**: Rejection of requests exceeding $50\text{KB}$ or lacking `application/json`.
+  - **HTML Output Sanitization**: XSS escape filters applied to all dynamic user inputs before composing email templates.
+- **Image Optimization & Core Web Vitals**: Custom `<SanityImage>` utilizes Sanity CDN format conversion (`auto=format`) and sizing, passing LQIP blur placeholders to eliminate Cumulative Layout Shift (CLS).
+- **SEO-Friendly DOM Preservation**: Accordion components retain answer text in the DOM at all times rather than unmounting conditionally, ensuring uninterrupted crawling by search engine indexers.
+
+---
+
+## 📂 Project Directory Structure
 
 ```
-src/
-├── app/
-│   ├── (site)/           # Kullanıcıya görünen tüm sayfalar
-│   │   ├── blog/[slug]/  # Dinamik blog detay sayfaları
-│   │   ├── page.tsx      # Ana sayfa
-│   │   ├── blog/         # Blog listesi hub sayfası
-│   │   ├── hizmetler/    # Hizmet hub ve [slug] detay sayfaları
-│   │   ├── projeler/     # Proje hub ve [slug] detay sayfaları
-│   │   ├── iletisim/     # İletişim sayfası
-│   ├── api/              # API route'ları
-│   │   ├── revalidate/   # ISR webhook
-│   │   └── contact/      # İletişim formu
-│   ├── studio/           # Sanity Studio (embedded)
-│   ├── layout.tsx        # Root layout
-│   ├── not-found.tsx     # 404 sayfası
-│   ├── sitemap.ts        # Dinamik sitemap
-│   └── robots.ts         # robots.txt
-├── components/
-│   ├── forms/            # ContactForm
-│   ├── layout/           # Header, Footer, vb.
-│   ├── seo/              # JsonLd
-│   └── ui/               # SanityImage, RichText, FAQ, Breadcrumbs, FadeIn
-├── lib/
-│   ├── env.ts            # Type-safe env validasyonu
-│   ├── seo.ts            # buildMetadata()
-│   └── utils.ts          # cn(), getSiteUrl(), formatDate()
-└── sanity/
-    ├── lib/              # client.ts, image.ts, queries.ts
-    ├── plugins/          # singletonPlugin
-    ├── schemaTypes/      # Tüm Sanity şemaları
-    └── structure.ts      # Studio sol panel yapısı
+dervisoglu-mimarlik/
+├── src/
+│   ├── app/
+│   │   ├── (site)/                       # Public customer-facing routes
+│   │   │   ├── blog/                     # Blog listing & [slug] article views
+│   │   │   ├── hakkimizda/               # About the studio & ethos
+│   │   │   ├── hizmetler/                # Services catalog & [slug] details
+│   │   │   ├── iletisim/                 # Contact page & map integration
+│   │   │   ├── projeler/                 # Portfolio showcase & [slug] details
+│   │   │   ├── surec/                    # 6-step workflow & FAQ page
+│   │   │   ├── layout.tsx                # Public site shell (Header, Footer, Splash)
+│   │   │   └── page.tsx                  # Home landing page
+│   │   ├── api/
+│   │   │   ├── contact/route.ts          # Contact & quote form mail handler
+│   │   │   └── revalidate/route.ts       # Sanity webhook ISR handler
+│   │   ├── studio/[[...tool]]/           # Embedded Sanity Studio CMS
+│   │   ├── globals.css                   # Tailwind v4 theme tokens & styles
+│   │   ├── layout.tsx                    # Root layout with fonts & global JSON-LD
+│   │   ├── not-found.tsx                 # Custom 404 page
+│   │   ├── robots.ts                     # Search engine crawl directives
+│   │   └── sitemap.ts                    # Dynamic sitemap generator
+│   ├── components/
+│   │   ├── blog/                         # BlogFilter & article cards
+│   │   ├── forms/                        # ContactForm & QuickQuoteModal
+│   │   ├── home/                         # Landing page modular sections
+│   │   ├── layout/                       # Header, Footer, Splash, WhatsAppButton
+│   │   ├── seo/                          # JsonLd helper & Schema generators
+│   │   └── ui/                           # SanityImage, RichText, FAQ, Lightbox, etc.
+│   ├── lib/
+│   │   ├── env.ts                        # Type-safe environment validation
+│   │   ├── home-fallback.ts              # Fallback datasets for zero-downtime render
+│   │   ├── seo.ts                        # buildMetadata & SEO helpers
+│   │   ├── services.ts                   # Service utility definitions
+│   │   ├── social-icons.ts               # Brand icon mappings
+│   │   └── utils.ts                      # cn(), getSiteUrl(), formatDate()
+│   ├── sanity/
+│   │   ├── components/                   # Custom studio input components
+│   │   ├── lib/                          # Sanity client, image builder, GROQ queries
+│   │   ├── plugins/                      # Singleton desk plugin
+│   │   ├── schemaTypes/                  # Document, singleton & object schemas
+│   │   └── structure.ts                  # Sanity Studio navigation hierarchy
+│   └── types/
+│       └── index.ts                      # Centralized TypeScript definitions
+├── .gitignore                            # Comprehensive environment & build ignore rules
+├── package.json                          # Project dependencies & scripts
+└── tsconfig.json                         # Strict TypeScript configuration
 ```
 
 ---
 
-## SEO & Yapılandırılmış Veri (Structured Data) Yapılandırması
+## 📄 License & Attribution
 
-Bu boilerplate, Google ve diğer arama motorları için en yüksek standartlarda SEO otomasyonuna sahiptir.
-
-### 1. Domain ve Canonical URL Kurulumu (`NEXT_PUBLIC_SITE_URL`)
-*   `.env.local` dosyasındaki `NEXT_PUBLIC_SITE_URL` değişkeni, arama motorlarının canonical (özgün) etiketlerini, sitemap girdilerini ve OpenGraph görsel yollarını oluşturmak için kullanılır.
-*   **Edge-case Koruması:** `getSiteUrl()` fonksiyonu, girilen URL'nin başında `https://` protokolü olmasa bile bunu otomatik algılar, sonundaki `/` işaretlerini temizler ve güvenli şekilde derler.
-
-### 2. Otomatik Yapılandırılmış Veriler (JSON-LD)
-Aşağıdaki zengin arama sonuçları şemaları kod yazmaya gerek kalmadan tamamen otomatik olarak yönetilir:
-*   **Site-wide Organization & WebSite:** Root Layout'ta `siteSettings`'ten gelen logo, iletişim ve sosyal ağ verileriyle otomatik oluşturulur.
-*   **Ekmek Kırıntıları (Breadcrumbs):** İç sayfalarda `<Breadcrumbs>` bileşeni çağrıldığı anda dinamik URL hiyerarşisi üzerinden `BreadcrumbList` şemasını oluşturup sayfaya enjekte eder.
-*   **Taranabilir Sıkça Sorulan Sorular (FAQ):** `<FAQ>` bileşeni kullanıldığında, arama botlarının kapalı cevapları da %100 okuyabilmesi için answers DOM'da saklanır ve `FAQPage` şeması dinamik olarak sayfaya basılır.
-*   **Blog Yazıları:** `blog/[slug]/page.tsx` rotasında dinamik `Article` şeması otomatik olarak basılır.
-*   **Hizmet & Projeler:** İlgili detay sayfalarında `Service` ve `CreativeWork` şemaları otomatik olarak yer alır.
-
+Developed for **Dervişoğlu Mimarlık**. All rights reserved. Private commercial project.
