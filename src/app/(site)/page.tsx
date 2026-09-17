@@ -95,6 +95,7 @@ export default async function HomePage() {
           ),
           heroSecondaryCtaLink: data?.heroSecondaryCtaLink || homeFallback.heroSecondaryCtaLink,
         }}
+        socialLinks={settings?.socialLinks}
       />
 
       {/* 2. Kısa Hakkımızda özeti */}

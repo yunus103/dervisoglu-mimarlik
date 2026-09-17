@@ -99,9 +99,9 @@ export default async function AboutPage() {
               {members.map((member, i) => (
                 <li key={`${member.name}-${i}`}>
                   <FadeIn direction="up" delay={(i % 3) * 0.08}>
-                    <div>
-                      {member.photo?.asset ? (
-                        <div className="relative aspect-[4/5] w-full overflow-hidden bg-white/10">
+                    <div className="flex h-full flex-col">
+                      {member.photo?.asset && (
+                        <div className="relative mb-5 aspect-[4/5] w-full overflow-hidden bg-white/10">
                           <SanityImage
                             image={member.photo}
                             fill
@@ -109,14 +109,12 @@ export default async function AboutPage() {
                             className="object-cover"
                           />
                         </div>
-                      ) : (
-                        <div className="aspect-[4/5] w-full border border-white/15 bg-white/5" />
                       )}
 
-                      <div className="border-t border-white/20 pt-4">
-                        <h3 className="display text-xl font-bold">{member.name}</h3>
+                      <div className="border-t border-white/20 pt-5">
+                        <h3 className="display text-xl font-bold sm:text-2xl">{member.name}</h3>
                         {member.role && (
-                          <p className="data mt-2 text-white/60">{member.role}</p>
+                          <p className="data mt-2 text-sm text-white/60">{member.role}</p>
                         )}
                         {member.bio && (
                           <p className="mt-3 text-sm leading-relaxed text-white/70">
