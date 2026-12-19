@@ -48,6 +48,7 @@ export function ProcessSection({
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             {processCtaLabel && (
               <Link
+                prefetch={false}
                 href="/surec"
                 className="bg-white px-7 py-4 text-base font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
@@ -56,6 +57,7 @@ export function ProcessSection({
             )}
             {faqCtaLabel && (
               <Link
+                prefetch={false}
                 href="/surec#sss"
                 className="border border-white/40 px-7 py-4 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >

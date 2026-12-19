@@ -119,6 +119,7 @@ export default async function ServicePage({ params }: Props) {
                         {others.map((other) => (
                           <li key={other.slug?.current}>
                             <Link
+                              prefetch={false}
                               href={`/hizmetler/${other.slug?.current ?? ""}`}
                               className="group flex items-baseline gap-4 border-b border-border py-4 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none"
                             >
@@ -141,6 +142,7 @@ export default async function ServicePage({ params }: Props) {
 
                 <FadeIn direction="up" delay={0.2}>
                   <Link
+                    prefetch={false}
                     href="/iletisim"
                     className="mt-10 block bg-primary px-6 py-4 text-center text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >

@@ -70,6 +70,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <FadeIn delay={0.15}>
             <Link
+              prefetch={false}
               href="/projeler"
               className="mt-14 inline-block border-b-2 border-primary pb-1 text-base font-semibold text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >

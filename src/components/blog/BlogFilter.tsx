@@ -78,6 +78,7 @@ export function BlogFilter({ posts, categories }: BlogFilterProps) {
         >
           {filteredPosts.map((post: BlogPost) => (
             <Link
+              prefetch={false}
               key={post.slug?.current}
               href={`/blog/${post.slug?.current}`}
               className="group flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"

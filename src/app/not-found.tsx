@@ -25,6 +25,7 @@ export default function NotFound() {
         <nav className="mt-12 max-w-md border-t border-border">
           {links.map((link) => (
             <Link
+              prefetch={false}
               key={link.href}
               href={link.href}
               className="group flex items-baseline gap-4 border-b border-border py-5 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none"

@@ -45,6 +45,7 @@ export function ProjectsSection({
         <AnimateGroup className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 md:mt-20 md:grid-cols-3">
           {list.map((project: Project) => (
             <Link
+              prefetch={false}
               key={project.slug?.current}
               href={`/projeler/${project.slug?.current ?? ""}`}
               className="group flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -77,6 +78,7 @@ export function ProjectsSection({
 
         <FadeIn delay={0.2}>
           <Link
+            prefetch={false}
             href="/projeler"
             className="mt-14 inline-block border-b-2 border-primary pb-1 text-base font-semibold text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >

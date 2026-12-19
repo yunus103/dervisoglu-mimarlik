@@ -60,7 +60,7 @@ export function Footer({ settings, navigation }: { settings: SiteSettings; navig
         <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-12">
           {/* Marka */}
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center">
+            <Link prefetch={false} href="/" className="inline-flex items-center">
               {settings?.logo?.asset ? (
                 <SanityImage
                   image={settings.logo}
@@ -117,6 +117,7 @@ export function Footer({ settings, navigation }: { settings: SiteSettings; navig
             <nav>
               {rawFooterLinks.map((item, i) => (
                 <Link
+                  prefetch={false}
                   key={i}
                   href={resolveHref(item)}
                   target={item.openInNewTab ? "_blank" : undefined}
@@ -166,6 +167,7 @@ export function Footer({ settings, navigation }: { settings: SiteSettings; navig
             © {currentYear} {siteName}. Tüm hakları saklıdır.
           </p>
           <Link
+            prefetch={false}
             href="/iletisim"
             className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >

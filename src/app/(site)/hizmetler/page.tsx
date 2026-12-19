@@ -59,6 +59,7 @@ export default async function ServicesHubPage() {
                       <li key={service.slug?.current || service.title}>
                         <FadeIn direction="up" delay={Math.min(i, 4) * 0.06}>
                           <Link
+                            prefetch={false}
                             href={`/hizmetler/${service.slug?.current ?? ""}`}
                             className="group flex items-center gap-6 border-b border-border py-7 transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none md:gap-10 md:py-9"
                           >
@@ -143,6 +144,7 @@ export default async function ServicesHubPage() {
               )}
               {pageData.ctaLabel && pageData.ctaLink && (
                 <Link
+                  prefetch={false}
                   href={pageData.ctaLink}
                   className="mt-10 inline-block bg-primary px-7 py-4 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >

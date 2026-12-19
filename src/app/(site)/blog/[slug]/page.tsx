@@ -98,6 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="data flex flex-wrap items-center gap-x-3 text-muted-foreground">
                 {post.category && (
                   <Link
+                    prefetch={false}
                     href={
                       post.category.slug?.current
                         ? `/blog?category=${post.category.slug.current}`
@@ -134,6 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
 
             <FadeIn delay={0.2}>
               <Link
+                prefetch={false}
                 href="/blog"
                 className="mt-12 inline-block border-b-2 border-primary pb-1 text-base font-semibold text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
@@ -151,6 +153,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {related.map((rPost: BlogPost) => (
                     <li key={rPost.slug?.current}>
                       <Link
+                        prefetch={false}
                         href={`/blog/${rPost.slug?.current}`}
                         className="group flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                       >

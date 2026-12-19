@@ -56,6 +56,7 @@ export function SocialBanner({ socialLinks = [], showBlog = true }: SocialBanner
 
               {showBlog && (
                 <Link
+                  prefetch={false}
                   href="/blog"
                   className="inline-flex h-14 items-center gap-2.5 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >

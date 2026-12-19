@@ -53,6 +53,7 @@ export default async function ProjectsHubPage() {
                 <li key={project.slug?.current}>
                   <FadeIn direction="up" delay={Math.min(i, 5) * 0.06}>
                     <Link
+                      prefetch={false}
                       href={`/projeler/${project.slug?.current ?? ""}`}
                       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                     >
@@ -102,6 +103,7 @@ export default async function ProjectsHubPage() {
                 Projeniz için görüşelim
               </h2>
               <Link
+                prefetch={false}
                 href={pageData.ctaLink}
                 className="mt-8 inline-block bg-white px-7 py-4 text-base font-semibold text-primary transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >

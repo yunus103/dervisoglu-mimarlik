@@ -39,6 +39,7 @@ export default function Error({
           </button>
 
           <Link
+            prefetch={false}
             href="/"
             className="border border-border px-7 py-4 text-base font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >

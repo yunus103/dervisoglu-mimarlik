@@ -42,6 +42,7 @@ export function BlogSection({ title, subtitle, posts }: BlogSectionProps) {
         <AnimateGroup className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 md:mt-20 md:grid-cols-3">
           {list.map((post: BlogPost) => (
             <Link
+              prefetch={false}
               key={post.slug?.current}
               href={`/blog/${post.slug?.current ?? ""}`}
               className="group flex flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
@@ -80,6 +81,7 @@ export function BlogSection({ title, subtitle, posts }: BlogSectionProps) {
 
         <FadeIn delay={0.2}>
           <Link
+            prefetch={false}
             href="/blog"
             className="mt-14 inline-block border-b-2 border-primary pb-1 text-base font-semibold text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >

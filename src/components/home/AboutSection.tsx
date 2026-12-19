@@ -79,6 +79,7 @@ export function AboutSection({
           {displayCtaLabel && (
             <FadeIn delay={0.25}>
               <Link
+                prefetch={false}
                 href={displayCtaLink}
                 className="mt-12 inline-block border-b-2 border-white/60 pb-1 text-base font-semibold transition-colors hover:border-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
