@@ -88,7 +88,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
       >
         <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12">
           {/* Logo */}
-          <Link href="/" className="flex h-full shrink-0 items-center py-4">
+          <Link prefetch={false} href="/" className="flex h-full shrink-0 items-center py-4">
             {settings?.logo ? (
               <SanityImage
                 image={settings.logo}
@@ -176,6 +176,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
               {rawLinks.map((item, i) => (
                 <div key={i} className="border-b border-white/15">
                   <Link
+                    prefetch={false}
                     href={resolveHref(item)}
                     className={cn(
                       "display block py-4 text-2xl font-bold leading-tight transition-colors",
@@ -188,6 +189,7 @@ export function Header({ settings, navigation }: { settings: SiteSettings; navig
                     <div className="flex flex-col pb-4">
                       {item.subLinks.map((sub, j) => (
                         <Link
+                          prefetch={false}
                           key={j}
                           href={resolveHref(sub)}
                           className={cn(
@@ -267,6 +269,7 @@ function DesktopNavItem({
   if (!item.subLinks || item.subLinks.length === 0) {
     return (
       <Link
+        prefetch={false}
         href={resolveHref(item)}
         target={item.openInNewTab ? "_blank" : undefined}
         rel={item.openInNewTab ? "noopener noreferrer" : undefined}
@@ -284,7 +287,7 @@ function DesktopNavItem({
       onMouseEnter={() => setIsOpen(true)}
       onMouseLeave={() => setIsOpen(false)}
     >
-      <Link href={resolveHref(item)} className={cn(linkClass, "flex items-center gap-1.5 whitespace-nowrap")}>
+      <Link prefetch={false} href={resolveHref(item)} className={cn(linkClass, "flex items-center gap-1.5 whitespace-nowrap")}>
         {item.label}
         <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
           <RiArrowDownSLine size={16} />
@@ -306,6 +309,7 @@ function DesktopNavItem({
                 const subActive = pathname === resolveHref(sub);
                 return (
                   <Link
+                    prefetch={false}
                     key={j}
                     href={resolveHref(sub)}
                     target={sub.openInNewTab ? "_blank" : undefined}

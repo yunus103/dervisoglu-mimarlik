@@ -161,6 +161,7 @@ export function HeroSection({ data, socialLinks = [] }: HeroSectionProps) {
 
             {secondaryCtaLabel && (
               <Link
+                prefetch={false}
                 href={resolveLink(data?.heroSecondaryCtaLink)}
                 className="cursor-pointer border border-white/40 bg-white/10 px-7 py-4 text-base font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
